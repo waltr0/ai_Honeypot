@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grounded-deception"
+description = "A contained, grounded-execution IoT/SSH honeypot with LLM persona reconciliation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Sumit Sunil Khurpade", email = "sumitkhurpade3@gmail.com" }]
+keywords = ["honeypot", "security", "deception", "iot", "ssh", "llm", "sandbox"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: POSIX :: Linux",
+    "Typing :: Typed",
+]
+dependencies = []            # core is standard-library only
+dynamic = ["version"]
+
+[project.optional-dependencies]
+llm = ["llama-cpp-python>=0.2"]     # real local model (needs a GGUF file)
+ssh = ["asyncssh>=2.14"]            # SSH front-end transport
+dev = [
+    "pytest>=7",
+    "pytest-cov>=4",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "build>=1.0",
+]
+
+[project.scripts]
+grounded-deception = "grounded_deception.cli:main"
+
+[project.urls]
+Repository = "https://github.com/waltr0/ai_Honeypot"
+
+# ---------------------------------------------------------------------------
+# Packaging: a src/ layout with a single distribution package. Data assets
+# (personas, seccomp profile, shell scripts) travel with the wheel and are
+# located at runtime via importlib.resources (see grounded_deception.resources).
+# ---------------------------------------------------------------------------
+[tool.setuptools.dynamic]
+version = { attr = "grounded_deception.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"grounded_deception" = [
+    "py.typed",
+    "sandbox/personas/*.json",
+    "sandbox/seccomp/*.json",
+    "sandbox/net/*.sh",
+    "sandbox/rootfs/*.sh",
+    "guest/*.sh",
+]
+
+# ---------------------------------------------------------------------------
+# Tooling
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4"]
+ignore = [
+    "E501",  # long lines are handled by the formatter, not enforced here
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src/grounded_deception"]
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = true

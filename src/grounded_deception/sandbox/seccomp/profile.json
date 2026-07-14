@@ -1,0 +1,38 @@
+{
+  "_comment": "Seccomp allowlist for the grounded sandbox (spec B.4, property P2). defaultAction ERRNO = deny-by-default; only listed syscalls are permitted. Dangerous syscalls are intentionally ABSENT: mount/umount2, ptrace, process_vm_*, kexec_load, init_module/finit_module/delete_module, bpf, perf_event_open, reboot, pivot_root, setns, unshare, keyctl, add_key. Applied by the runtime (firecracker jailer / crun) to the guest workload. This profile is a strong starting point; tune per persona and re-run the B.7 gate after any change. NOT enforced in the build environment — verify on the provisioned host.",
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "defaultErrnoRet": 1,
+  "archMap": [
+    { "architecture": "SCMP_ARCH_X86_64", "subArchitectures": ["SCMP_ARCH_X86", "SCMP_ARCH_X32"] },
+    { "architecture": "SCMP_ARCH_AARCH64", "subArchitectures": ["SCMP_ARCH_ARM"] }
+  ],
+  "syscalls": [
+    {
+      "names": [
+        "read", "write", "readv", "writev", "pread64", "pwrite64",
+        "open", "openat", "close", "stat", "fstat", "lstat", "newfstatat",
+        "lseek", "dup", "dup2", "dup3", "pipe", "pipe2", "fcntl", "flock",
+        "getdents64", "getcwd", "chdir", "fchdir", "rename", "renameat2",
+        "mkdir", "mkdirat", "rmdir", "unlink", "unlinkat", "symlink", "readlink",
+        "readlinkat", "chmod", "fchmod", "fchmodat", "chown", "fchown", "lchown",
+        "umask", "access", "faccessat", "faccessat2", "truncate", "ftruncate",
+        "mmap", "munmap", "mprotect", "mremap", "madvise", "brk",
+        "rt_sigaction", "rt_sigprocmask", "rt_sigreturn", "sigaltstack",
+        "clone", "clone3", "fork", "vfork", "execve", "execveat", "exit", "exit_group",
+        "wait4", "waitid", "kill", "tgkill", "getpid", "getppid", "gettid",
+        "getuid", "geteuid", "getgid", "getegid", "setuid", "setgid",
+        "setpgid", "getpgid", "setsid", "getgroups", "setgroups",
+        "nanosleep", "clock_gettime", "clock_nanosleep", "gettimeofday",
+        "getrlimit", "setrlimit", "prlimit64", "getrusage", "sysinfo", "uname",
+        "sched_yield", "sched_getaffinity", "getrandom",
+        "epoll_create1", "epoll_ctl", "epoll_pwait", "poll", "ppoll", "select", "pselect6",
+        "socket", "connect", "accept", "accept4", "bind", "listen",
+        "sendto", "recvfrom", "sendmsg", "recvmsg", "shutdown",
+        "getsockname", "getpeername", "getsockopt", "setsockopt",
+        "futex", "set_robust_list", "get_robust_list", "set_tid_address",
+        "arch_prctl", "prctl", "ioctl", "fsync", "fdatasync", "statfs", "fstatfs"
+      ],
+      "action": "SCMP_ACT_ALLOW"
+    }
+  ]
+}

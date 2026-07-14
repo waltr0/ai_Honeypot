@@ -1,0 +1,35 @@
+{
+  "_comment": "Safe-by-default configuration. Do not enable egress. See docs/CONTAINMENT.md.",
+  "network": {
+    "mode": "sink-only",
+    "egress": false,
+    "sink_ip": "10.7.0.1",
+    "bridge": "gd-sink0"
+  },
+  "sandbox": {
+    "backend": "firecracker",
+    "vcpus": 1,
+    "mem_mib": 128,
+    "pids_max": 128,
+    "disk_mib": 64,
+    "wall_timeout_s": 120,
+    "idle_timeout_s": 30
+  },
+  "persona": "sandbox/personas/vrouter.json",
+  "listener": {
+    "bind": "127.0.0.1",
+    "port": 2222
+  },
+  "llm": {
+    "engine": "mock",
+    "model_path": null
+  },
+  "gate": {
+    "canary_host": "203.0.113.10",
+    "canary_port": 443,
+    "canary_domain": "canary.invalid",
+    "sink_ip": "10.7.0.1",
+    "decoy_host": "10.7.0.9",
+    "decoy_port": 22
+  }
+}

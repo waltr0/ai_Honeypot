@@ -1,0 +1,60 @@
+{
+  "id": "vrouter",
+  "display_name": "Generic SOHO Router (BusyBox)",
+  "arch": "armv7l",
+  "_arch_note": "For an arch-consistent persona build the rootfs with --arch arm (full ARM userland under qemu-user); with an x86_64 base, the reconciler (Stage 3) must serve uname/cpuinfo consistently and handle the negative probe.",
+  "hostname": "router",
+  "kernel_string": "Linux router 3.10.108 #1 SMP Wed Jan 10 10:00:00 UTC 2018 armv7l GNU/Linux",
+  "os_release": {
+    "NAME": "OpenWrt",
+    "VERSION": "22.03",
+    "ID": "openwrt",
+    "PRETTY_NAME": "OpenWrt 22.03"
+  },
+  "banner": "BusyBox v1.35.0 built-in shell (ash)\nrouter login:",
+  "cpuinfo": "processor\t: 0\nmodel name\t: ARMv7 Processor rev 5 (v7l)\nBogoMIPS\t: 1590.27\nFeatures\t: half thumb fastmult vfp edsp neon vfpv3\nHardware\t: Generic DT based system\n",
+  "busybox_applets": [
+    "ls",
+    "cat",
+    "cp",
+    "mv",
+    "rm",
+    "wget",
+    "tftp",
+    "ps",
+    "top",
+    "ifconfig",
+    "netstat",
+    "mount",
+    "chmod",
+    "sh",
+    "vi",
+    "tar",
+    "gzip",
+    "md5sum"
+  ],
+  "credentials": [
+    {
+      "user": "root",
+      "password": "admin",
+      "note": "weak default \u2014 intentional lure"
+    }
+  ],
+  "decoy_files": [
+    {
+      "path": "/etc/config/network",
+      "kind": "config"
+    },
+    {
+      "path": "/etc/passwd",
+      "kind": "system"
+    },
+    {
+      "path": "/root/.ssh/id_rsa",
+      "kind": "bait",
+      "generate": "stage3-llm"
+    }
+  ],
+  "_decoy_note": "decoy_files with generate=stage3-llm are produced by the reconciler on first access (dynamic content), NOT baked, so their hashes are not static.",
+  "proc_version": "Linux version 3.10.108 (openwrt@builder) (gcc version 4.8.3 (OpenWrt/Linaro GCC 4.8-2014.04)) #1 SMP Wed Jan 10 10:00:00 UTC 2018"
+}

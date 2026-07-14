@@ -1,0 +1,12 @@
+# Normalize line endings in the repo. Shell scripts MUST stay LF so they run on
+# the Linux sandbox host even when committed from Windows/Git Bash.
+* text=auto
+*.sh   text eol=lf
+*.py   text eol=lf
+Makefile text eol=lf
+
+# Future binary assets (never normalize these)
+*.gguf binary
+*.ext4 binary
+*.img  binary
+*.qcow2 binary

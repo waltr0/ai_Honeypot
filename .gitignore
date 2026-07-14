@@ -1,0 +1,52 @@
+# --- model weights & artifacts (never commit) ---
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.onnx
+models/
+
+# --- microVM images / kernels / rootfs (large, host-built) ---
+*.ext4
+*.img
+*.qcow2
+vmlinux*
+*.rootfs
+**/rootfs/build/
+**/kernel/
+
+# --- generated outputs (regenerate with the runners) ---
+benchmark/results.json
+benchmark/results.csv
+rl/qtable.json
+rl/ablation.csv
+sessions/
+*.session.json
+
+# --- local config (keep config.example.json committed) ---
+config.json
+config.local.json
+*.env
+.env
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- venvs / editors / os ---
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+*.swp
+.DS_Store

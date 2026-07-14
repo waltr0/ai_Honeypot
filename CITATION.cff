@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Grounded Deception: a contained, grounded-execution IoT/SSH honeypot with LLM persona reconciliation"
+authors:
+  - family-names: "Waltro"        # set to your legal name before publishing
+    alias: "waltr0"
+version: 0.1.0
+date-released: "2026-07-03"
+license: Apache-2.0
+repository-code: "https://github.com/waltr0/grounded-deception"
+keywords:
+  - honeypot
+  - deception
+  - IoT security
+  - SSH
+  - large language models
+  - sandboxing
+abstract: >
+  A generative IoT/SSH honeypot that safely executes attacker-supplied commands in
+  an egress-neutralized ephemeral micro-sandbox and reconciles that real execution
+  with an LLM-invented device persona, closing the functional-execution fingerprint
+  that betrays pure-LLM and static honeypots. Includes a functional-execution probe
+  benchmark, a fingerprinter-agent, and a detection-aware narrate-vs-ground
+  controller.
