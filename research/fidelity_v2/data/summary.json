@@ -1,0 +1,62 @@
+{
+  "Python": {
+    "n": 503,
+    "size": 11275697,
+    "global_changed": 6,
+    "word_changed": 6,
+    "field_changed": 0,
+    "cowrie_changed": 0,
+    "size_changed": 2,
+    "digest_mismatch": 6,
+    "stable": 503,
+    "occurrences": 14
+  },
+  "Git": {
+    "n": 893,
+    "size": 5088860,
+    "global_changed": 0,
+    "word_changed": 0,
+    "field_changed": 0,
+    "cowrie_changed": 0,
+    "size_changed": 0,
+    "digest_mismatch": 0,
+    "stable": 893,
+    "occurrences": 0
+  },
+  "CMake": {
+    "n": 2096,
+    "size": 3151082,
+    "global_changed": 14,
+    "word_changed": 14,
+    "field_changed": 0,
+    "cowrie_changed": 0,
+    "size_changed": 0,
+    "digest_mismatch": 14,
+    "stable": 2096,
+    "occurrences": 32
+  },
+  "Meson": {
+    "n": 152,
+    "size": 990141,
+    "global_changed": 16,
+    "word_changed": 16,
+    "field_changed": 0,
+    "cowrie_changed": 0,
+    "size_changed": 0,
+    "digest_mismatch": 16,
+    "stable": 152,
+    "occurrences": 28
+  },
+  "QEMU": {
+    "n": 281,
+    "size": 1964977,
+    "global_changed": 32,
+    "word_changed": 32,
+    "field_changed": 0,
+    "cowrie_changed": 0,
+    "size_changed": 2,
+    "digest_mismatch": 32,
+    "stable": 281,
+    "occurrences": 95
+  }
+}

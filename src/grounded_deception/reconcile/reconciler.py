@@ -26,6 +26,7 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Protocol
 
+from grounded_deception.reconcile.fields import FieldResult
 from grounded_deception.reconcile.filters import PersonaFilter
 from grounded_deception.reconcile.llm import LLMEngine, bait_prompt, narration_prompt
 from grounded_deception.reconcile.persona import Persona, arch_family
@@ -191,11 +192,20 @@ class Reconciler:
     def _ground(self, command: str, executor: Executor) -> ReconResult:
         command, revmap = self._materialize_sensitive(command, executor)
         r = executor.exec(command)
-        out = self.filter.rewrite(getattr(r, "stdout", "") or "")
-        err = self.filter.rewrite(getattr(r, "stderr", "") or "")
-        for tmp, orig in revmap.items():          # hide the materialization path
-            out = out.replace(tmp, orig)
-            err = err.replace(tmp, orig)
+
+        def present(text: str) -> str:
+            text = self.filter.rewrite(text)
+            for tmp, orig in revmap.items():
+                text = text.replace(tmp, orig)
+            return text
+
+        # A producer may preserve explicit content boundaries. Existing
+        # unstructured executors retain the original presentation policy.
+        if isinstance(r, FieldResult):
+            out = r.render(present)
+        else:
+            out = present(getattr(r, "stdout", "") or "")
+        err = present(getattr(r, "stderr", "") or "")
         return ReconResult(out, rc=getattr(r, "returncode", 0), stderr=err, lane=Lane.GROUND)
 
     def _materialize_sensitive(self, command: str, executor: Executor) -> tuple[str, dict[str, str]]:

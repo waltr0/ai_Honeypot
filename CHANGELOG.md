@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format is loosely
 based on [Keep a Changelog](https://keepachangelog.com/), and the project aims to
 follow semantic versioning.
 
+## [2.0.0] 15 December 2026
+
+* Add explicit field roles for trusted text producers and a file integrity evaluator.
+* Compare the original and typed paths with a word rule and an independent Cowrie file reader.
+* Provide five pinned collections, reproducible measurements and tests for incorrect labels.
+* Preserve the version 1 observations and clarify the limits of the development benchmark.
+
 ## [0.2.0] — code-quality & packaging pass
 
 A structural upgrade that makes the artifact installable and production-shaped

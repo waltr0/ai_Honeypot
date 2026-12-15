@@ -1,0 +1,7 @@
+[
+  ["Python","Python-3.12.8.tar.xz","Python-3.12.8/Doc/",".rst","https://www.python.org/ftp/python/3.12.8/Python-3.12.8.tar.xz","c909157bb25ec114e5869124cc2a9c4a4d4c1e957ca4ff553f1edc692101154e"],
+  ["Git","git-2.47.1.tar.xz","git-2.47.1/Documentation/",".txt","https://www.kernel.org/pub/software/scm/git/git-2.47.1.tar.xz","f3d8f9bb23ae392374e91cd9d395970dabc5b9c5ee72f39884613cd84a6ed310"],
+  ["CMake","cmake-3.31.5.tar.gz","CMake-3.31.5/Help/",".rst","https://codeload.github.com/Kitware/CMake/tar.gz/refs/tags/v3.31.5","b19547e3fe7c88672f7673460cc9ba7a9fb69fd52cad9c38a4b4deecdc94ab34"],
+  ["Meson","meson-1.7.0.tar.gz","meson-1.7.0/docs/markdown/",".md","https://codeload.github.com/mesonbuild/meson/tar.gz/refs/tags/1.7.0","a6ca46e2a11a0278bb6492ecd4e0520ff441b164ebfdef1e012b11beb848d26e"],
+  ["QEMU","qemu-9.2.0.tar.gz","qemu-9.2.0/docs/",".rst","https://codeload.github.com/qemu/qemu/tar.gz/refs/tags/v9.2.0","4ebf2c9b14fddcb882bfc88114dfca77bb96223120b2a69a6a4c6a8b30231510"]
+]

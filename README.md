@@ -1,47 +1,35 @@
-# Grounded Deception
+# Grounded Deception 2.0
 
-A generative IoT/SSH honeypot that **safely executes** attacker-supplied commands
-in an egress-neutralized ephemeral micro-sandbox and **reconciles** that real
-execution with an LLM-invented device persona — closing the *functional-execution*
-fingerprint that betrays both pure-LLM and static honeypots.
+Grounded Deception is a research prototype for studying how an SSH honeypot can present a consistent device identity while preserving the results of computations. It separates the source of a response from the way the response is shown.
 
-> **Status: research prototype.** The scientific components are implemented and
-> tested end-to-end; deployment numbers in this repo are *in-silico* (see
-> [Results](#results)). Live deployment is gated behind a containment proof that
-> must pass on real hardware ([Safety](#safety--containment)).
+**Research status.** This repository contains offline measurements. It does not establish safe deployment, physical device fidelity or deception of real users. Keep the prototype offline. The intended isolation design still needs independent validation.
+
+## Version 2.0
+
+The [comparative study](research/fidelity_v2/README.md) evaluates five public document collections. The original presentation rule changed 68 of 3925 files. A word boundary rule changed the same set. An explicit separation between content and metadata preserved every document in the typed fixture. An independent Cowrie file reader also preserved every document. Neither comparison evaluates deployed systems.
+
+The new interface is opt in. Only trusted producers that can identify complete fields should use it. Existing unstructured output keeps its original behavior. The study includes label error controls, paired inputs with identical plain text, and measurements of rendering cost.
 
 ## Why
 
-A [2025 SoK on honeypots and LLMs](https://arxiv.org/abs/2510.25939) identifies
-*safe real execution* as a fundamental unsolved limitation: LLM honeypots cannot
-create real files, run real binaries, or produce true computational results, and
-attacker tooling increasingly probes for exactly this. A downloaded binary that
-never really runs, a checksum that doesn't match its file, a `gcc` that can't
-compile — each betrays the honeypot.
+A convincing reply can be wrong in a way that survives every repeat request. For instance, a document may refer to a processor name as part of a quotation. A device identity filter can change that text even when the underlying file is correct. The [review by Bridges and colleagues](https://doi.org/10.1109/EUROSP68448.2026.00063) motivates separating functional evidence from the plausibility of a generated response.
 
-Grounded Deception's thesis: **execute for real, but contained, and reconcile the
-real output with a consistent invented persona.** Real execution passes the
-functional probes; reconciliation keeps the fiction (an ARMv7 OpenWrt router)
-consistent with an x86 base that is actually running the code.
+## Earlier measurements
 
-## Results
+The original [Mendeley Data archive](https://doi.org/10.17632/7trpvbxfn5.1) preserves the version 1 observations.
 
-In-silico benchmark against a real-execution reference and two baselines. FEPR =
-functional-execution pass rate; resistance = 1 − fraction of discriminating probes
-that betray the system.
+The [output integrity study](research/output_integrity/README.md) includes scripts, individual observations and a separate verifier. The adapter supplies known bytes without executing shell commands. The original reconciler processes both the text and its checksum.
 
-| system | FEPR | consistency | persona integrity | fingerprinted | resistance |
-|---|---|---|---|---|---|
-| Real device (reference) | 1.00 | 1.00 | — | (real) | 1.00 |
-| **Grounded+Reconciled (ours)** | **1.00** | **1.00** | **1.00** | **no** | **1.00** |
-| Pure-LLM (no grounding) | 0.00 | 1.00 | 0.67 | yes | 0.15 |
-| Static (Cowrie-style) | 0.00 | 1.00 | 0.33 | yes | 0.15 |
+| Inputs | Records | Repeatable replies | Unchanged replies | Changed at equal length |
+|---|---:|---:|---:|---:|
+| Python documentation | 503 | 503 | 497 | 4 |
+| Git documentation | 893 | 893 | 893 | 0 |
+| Constructed literals | 16 | 16 | 0 | 4 |
+| Paired controls | 16 | 16 | 16 | 0 |
 
-The pure-LLM baseline is *this system with grounding disabled* (same persona, same
-model), so the FEPR gap is attributable to grounding alone. **Important honesty
-caveats** (baseline numbers, what is real vs. stand-in, what final numbers
-require) are in [`docs/BENCHMARK_RESULTS.md`](docs/BENCHMARK_RESULTS.md) — read it
-before citing any number.
+The six changed documents all returned a digest for the original file. Repeating the read never exposed the discrepancy. These counts describe the selected corpora only.
+
+The [earlier development benchmark](docs/BENCHMARK_RESULTS.md) reports agreement on 11 fixed tasks. Its reference uses the same local execution class as the prototype. The comparison systems are a deterministic mock and a small response table. The benchmark did not test a physical router, Cowrie, a live model or a deployed service.
 
 ## Safety & containment
 
@@ -124,27 +112,11 @@ tests/            unit tests across all subsystems (run with pytest)
 
 ## Reproducing the results
 
-```bash
-grounded-deception benchmark            # -> benchmark/results.{json,csv} + tables
-grounded-deception rl-train             # -> rl/qtable.json, rl/ablation.csv + tables
-```
+Follow the [offline reproduction instructions](research/output_integrity/README.md) for the output integrity experiment. That study uses only standard Python and two pinned public documentation archives.
 
-For **final** (non-in-silico) numbers, wire the host components behind the same
-interfaces on a KVM machine: the Firecracker backend as the grounded executor
-(after the gate passes), a real GGUF model, a real Cowrie SUT over SSH, and a
-physical device as the reference. See `docs/BENCHMARK_RESULTS.md`.
+## Limitations
 
-## Honest limitations
-
-- Deployment results here are in-silico: grounding runs in-container (real
-  coreutils/gcc/python3) rather than in the microVM (which changes *containment*,
-  not *output*); the LLM is a deterministic mock; Cowrie and a physical device are
-  not yet wired.
-- Command routing uses lightweight parsing; complex pipelines default to grounding
-  (which handles them correctly). Deep shell-state emulation (e.g. `cd`) is future
-  work.
-- The RL controller is a minor, near-memoryless component; a hand rule performs
-  comparably. It is presented as an ablation, not a core claim.
+The historical task results only measure the agreement of selected text. The local process backend does not provide the isolation of a separate guest. Complex shell state and the effect of different execution environments remain open questions. The optional policy simulator uses assumed costs and detection probabilities. The integrity experiment uses the default rules and makes no inference about that simulator.
 
 ## Ethics & responsible use
 
@@ -162,5 +134,4 @@ A paper is in preparation. Until then, cite this repository. See
 
 ## License
 
-Apache-2.0. See [`LICENSE`](LICENSE). Set the copyright holder to your legal name
-before publishing.
+Apache-2.0. See [`LICENSE`](LICENSE).

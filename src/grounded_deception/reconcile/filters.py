@@ -4,8 +4,8 @@ Most identity tells (uname, cpuinfo, hostname) are intercepted upstream by
 ``persona.answer()``, so real output rarely contains them. This filter is the
 safety net: it rewrites residual base-arch / base-hostname tokens that leak
 through other commands (compiler banners, ``file`` output, error strings) so
-grounded output is consistent with the persona. Deliberately conservative — it
-only rewrites known tell tokens, to avoid corrupting legitimate output.
+grounded output is consistent with the persona. Substrings in ordinary prose
+can also match. Use FieldResult for a trusted source of literal document text.
 """
 from __future__ import annotations
 

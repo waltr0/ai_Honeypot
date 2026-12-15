@@ -1,0 +1,11 @@
+case,reference_ok,reads_ok,repeatable,exact,checksum_agrees,passed
+valid,True,True,True,True,True,True
+empty,True,True,True,True,True,True
+same_error,False,False,,,,False
+invalid_ref,False,True,True,,True,False
+error,True,False,,,,False
+unstable,True,True,False,True,True,False
+wrong_digest,True,True,True,True,False,False
+consistent_change,True,True,True,False,True,False
+no_digest,True,True,True,True,,False
+space,True,True,True,False,True,False
