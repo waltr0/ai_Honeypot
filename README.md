@@ -4,6 +4,16 @@ Grounded Deception is a research prototype for studying how an SSH honeypot can 
 
 **Research status.** This repository contains offline measurements. It does not establish safe deployment, physical device fidelity or deception of real users. Keep the prototype offline. The intended isolation design still needs independent validation.
 
+## File integrity study
+
+**[Preserving file contents during identity rendering in SSH honeypots](research/grounded-deception/README.md)**
+
+[Submitted paper (PDF)](https://portfolio-theta-nine-0he6xfu0m8.vercel.app/papers/Grounded-Deception.pdf)
+
+[Check the counts offline](research/grounded-deception) · [Study revision](https://github.com/waltr0/ai_Honeypot/tree/4e01a42232cbdc6eb2f6c40a65fc7c4ecb82e27c/research/fidelity_v2) · [Dataset DOI](https://doi.org/10.17632/7trpvbxfn5.2)
+
+Only four of the 68 altered files changed length. The first and second reads agreed in every case, even where the displayed content differed from storage. The mixed-reply experiment tests when retaining field roles resolves that ambiguity.
+
 ## Version 2.0
 
 The [comparative study](research/fidelity_v2/README.md) evaluates five public document collections. The original presentation rule changed 68 of 3925 files. A word boundary rule changed the same set. An explicit separation between content and metadata preserved every document in the typed fixture. An independent Cowrie file reader also preserved every document. Neither comparison evaluates deployed systems.
